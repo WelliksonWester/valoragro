@@ -4,6 +4,8 @@
 
 Calculadora de preço da soja para indústrias esmagadoras. Parte do valor do farelo e do óleo (a paridade de esmagamento), desconta frete, custos e prazo, e aplica Funrural, ICMS e IBS/CBS vigentes na data da venda. O resultado é quanto a indústria pode pagar por saca e quanto sobra para o vendedor.
 
+**Teste sem cadastro: [valoragro.viwell.com.br/demo](https://valoragro.viwell.com.br/demo)**
+
 ![Calculadora do ValorAgro](docs/screenshots/calculadora.png)
 
 ## O que ele faz
