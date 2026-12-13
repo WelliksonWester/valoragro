@@ -80,7 +80,7 @@ export function Calculator({ settings, initialValues, onSave }: CalculatorProps)
               <ResultPanel resultado={resultado} />
             ) : (
               <div className="py-10 text-center">
-                <h2 className="text-lg font-semibold">Quanto pagar por saca</h2>
+                <h2 className="text-lg font-semibold">Quanto oferecer por saca</h2>
                 <p className="mx-auto mt-2 max-w-xs text-sm text-muted-foreground">
                   Preencha os preços do farelo e do óleo para ver a composição do preço.
                 </p>
@@ -125,7 +125,7 @@ export function Calculator({ settings, initialValues, onSave }: CalculatorProps)
           href="#resultado"
           className="fixed inset-x-3 bottom-3 z-20 flex items-center justify-between rounded-md bg-primary px-4 py-3 text-primary-foreground shadow-lg xl:hidden"
         >
-          <span className="text-sm">Líquido por saca</span>
+          <span className="text-sm">Oferta por saca</span>
           <span className="tabular font-display text-lg font-semibold text-accent">
             {formatCurrency(resultado.precoLiquidoSaca)}
           </span>

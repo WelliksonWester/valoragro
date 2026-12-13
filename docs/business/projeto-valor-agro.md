@@ -1,9 +1,9 @@
 # ValorAgro – Bússola do Projeto
 
 ## 1. Visão geral
-O ValorAgro calcula quanto a indústria pode pagar pela saca de soja a partir do valor dos subprodutos (crush), descontando custos e aplicando os tributos vigentes na data da venda.
+O ValorAgro calcula quanto a indústria pode pagar pela saca de soja a partir do valor dos subprodutos (paridade de esmagamento), descontando custos e aplicando os tributos vigentes na data da venda.
 
-## 2. Regras de negócio (crush)
+## 2. Regras de negócio (esmagamento)
 * Rendimento padrão: farelo 76% e óleo 18,5% (configurável).
 * Valor base por tonelada: `(preço farelo − frete farelo) × 0,76 + (preço óleo − frete óleo) × 0,185`.
 * Do valor base saem frete da soja (CIF), custo industrial, ICMS pago na venda do óleo, custo financeiro do prazo e classificação. Margem e comissão incidem sobre o que sobra.

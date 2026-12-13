@@ -45,7 +45,7 @@ export interface Degrau {
 
 export interface ResultadoSimulacao {
   codigos: CodigosFiscais;
-  /** Valor do crush antes dos custos (R$/t). */
+  /** Valor do esmagamento antes dos custos (R$/t). */
   precoBaseTon: number;
   /** Do valor bruto ao preço líquido, na ordem do cálculo. */
   degraus: Degrau[];
@@ -62,7 +62,7 @@ export interface ResultadoSimulacao {
 }
 
 /**
- * Motor de precificação da soja pelo crush (farelo + óleo).
+ * Motor de precificação da soja pelo esmagamento (farelo + óleo).
  * Não depende de React nem do Firebase, por isso é testado isoladamente.
  */
 export class SoyPricingEngine {

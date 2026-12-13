@@ -56,7 +56,7 @@ describe('conversões', () => {
   });
 });
 
-describe('preço base do crush', () => {
+describe('preço base do esmagamento', () => {
   const engine = new SoyPricingEngine(params);
   it('soma farelo e óleo pelo rendimento, já sem frete', () => {
     // (1800-150)*0,76 + (6200-180)*0,185 = 1254 + 1113,70

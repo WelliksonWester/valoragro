@@ -2,13 +2,13 @@
 
 [![CI](https://github.com/WelliksonWester/valoragro/actions/workflows/ci.yml/badge.svg)](https://github.com/WelliksonWester/valoragro/actions/workflows/ci.yml)
 
-Calculadora de preço da soja para indústrias esmagadoras. Parte do valor do farelo e do óleo (o *crush*), desconta frete, custos e prazo, e aplica Funrural, ICMS e IBS/CBS vigentes na data da venda. O resultado é quanto a indústria pode pagar por saca e quanto sobra para o vendedor.
+Calculadora de preço da soja para indústrias esmagadoras. Parte do valor do farelo e do óleo (a paridade de esmagamento), desconta frete, custos e prazo, e aplica Funrural, ICMS e IBS/CBS vigentes na data da venda. O resultado é quanto a indústria pode pagar por saca e quanto sobra para o vendedor.
 
 ![Calculadora do ValorAgro](docs/screenshots/calculadora.png)
 
 ## O que ele faz
 
-- **Preço por saca em tempo real.** A escada de preço mostra cada desconto, do valor do crush até o líquido ao vendedor, e recalcula enquanto você digita.
+- **Preço por saca em tempo real.** A escada de preço mostra cada desconto, do valor do esmagamento até o oferta ao produtor, e recalcula enquanto você digita.
 - **Impostos pela data da operação.** As alíquotas ficam em tabelas com data de vigência. Simular uma venda de 2025, de 2026 ou de 2027 usa a regra certa de cada época.
 - **Reforma tributária.** Calcula o destaque de IBS/CBS de 2026, com a redução de 60% para produto in natura, e trata o produtor não contribuinte (receita abaixo de R$ 3,6 milhões).
 - **CFOP e CST automáticos.** Venda interna sai com ICMS diferido (CST 51); para outra UF sai tributada (CST 00) a 7% ou 12%.
@@ -32,7 +32,7 @@ Detalhes e fontes em [`docs/business/projeto-valor-agro.md`](docs/business/proje
 ```
 src/
 ├── lib/domain/        Regras de negócio em TypeScript puro, sem React nem Firebase
-│   ├── engine.ts      SoyPricingEngine: crush, custos e montagem da escada de preço
+│   ├── engine.ts      SoyPricingEngine: esmagamento, custos e montagem da escada de preço
 │   ├── tax-rules.ts   Uma classe por imposto (padrão Strategy)
 │   ├── tax-tables.ts  Alíquotas com data de vigência
 │   ├── fiscal-codes.ts  CFOP e CST

@@ -8,7 +8,7 @@ import { FirebaseClientProvider } from '@/firebase';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'ValorAgro · Preço da soja pelo crush',
+  title: 'ValorAgro · Preço da soja pelo esmagamento',
   description: 'Calcule quanto a indústria pode pagar pela saca de soja, com custos, Funrural, ICMS e IBS/CBS.',
 };
 

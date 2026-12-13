@@ -11,7 +11,7 @@ interface PriceLadderProps {
 }
 
 /**
- * Escada de preço: parte do valor do crush e desce, desconto por desconto,
+ * Escada de preço: parte do valor do esmagamento e desce, desconto por desconto,
  * até o que sobra para o vendedor. A largura de cada barra é proporcional ao valor.
  */
 export function PriceLadder({ resultado, className, compact = false }: PriceLadderProps) {
@@ -33,8 +33,8 @@ export function PriceLadder({ resultado, className, compact = false }: PriceLadd
   return (
     <figure className={cn('w-full', className)} aria-label="Composição do preço por saca">
       <ol className="space-y-0">
-        <li className={cn('grid grid-cols-[minmax(0,9rem)_1fr_auto] items-center gap-3', rowGap)}>
-          <span className="text-sm font-medium">Valor do crush</span>
+        <li className={cn('grid grid-cols-[minmax(0,10.5rem)_1fr_auto] items-center gap-3', rowGap)}>
+          <span className="text-sm font-medium">Valor do esmagamento</span>
           <span className="relative h-3 rounded-sm bg-muted">
             <span className="absolute inset-y-0 left-0 w-full rounded-sm bg-primary" />
           </span>
@@ -42,7 +42,7 @@ export function PriceLadder({ resultado, className, compact = false }: PriceLadd
         </li>
 
         {degraus.map((d) => (
-          <li key={d.id} className={cn('grid grid-cols-[minmax(0,9rem)_1fr_auto] items-center gap-3', rowGap)}>
+          <li key={d.id} className={cn('grid grid-cols-[minmax(0,10.5rem)_1fr_auto] items-center gap-3', rowGap)}>
             <span className="truncate text-sm text-muted-foreground">{d.nome}</span>
             <span className="relative h-3 rounded-sm bg-muted">
               <span
@@ -57,11 +57,11 @@ export function PriceLadder({ resultado, className, compact = false }: PriceLadd
 
         <li
           className={cn(
-            'mt-2 grid grid-cols-[minmax(0,9rem)_1fr_auto] items-center gap-3 border-t pt-3',
+            'mt-2 grid grid-cols-[minmax(0,10.5rem)_1fr_auto] items-center gap-3 border-t pt-3',
             compact && 'mt-1 pt-2',
           )}
         >
-          <span className="text-sm font-semibold">Líquido ao vendedor</span>
+          <span className="text-sm font-semibold">Oferta ao produtor</span>
           <span className="relative h-4 rounded-sm bg-muted">
             <span
               className="absolute inset-y-0 left-0 rounded-sm bg-vagem"
@@ -79,7 +79,7 @@ export function PriceLadder({ resultado, className, compact = false }: PriceLadd
         </li>
       </ol>
       <figcaption className="sr-only">
-        Valor do crush {formatCurrency(resultado.precoBrutoSaca)}, líquido ao vendedor{' '}
+        Valor do esmagamento {formatCurrency(resultado.precoBrutoSaca)}, oferta ao produtor{' '}
         {formatCurrency(resultado.precoLiquidoSaca)} por saca.
       </figcaption>
     </figure>

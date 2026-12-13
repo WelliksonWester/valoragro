@@ -9,7 +9,7 @@ export function ResultPanel({ resultado }: { resultado: ResultadoSimulacao }) {
   return (
     <div className="space-y-6">
       <div>
-        <h2 className="text-lg font-semibold">Quanto pagar por saca</h2>
+        <h2 className="text-lg font-semibold">Quanto oferecer por saca</h2>
         <p className="text-sm text-muted-foreground">Atualiza enquanto você preenche.</p>
       </div>
 

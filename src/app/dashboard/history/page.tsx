@@ -63,8 +63,8 @@ export default function HistoryPage() {
               <TableRow>
                 <TableHead>Data</TableHead>
                 <TableHead>Carga</TableHead>
-                <TableHead className="text-right">Crush por saca</TableHead>
-                <TableHead className="text-right">Líquido por saca</TableHead>
+                <TableHead className="text-right">Esmagamento por saca</TableHead>
+                <TableHead className="text-right">Oferta por saca</TableHead>
                 <TableHead className="w-24" />
               </TableRow>
             </TableHeader>

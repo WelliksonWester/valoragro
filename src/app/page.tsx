@@ -119,7 +119,7 @@ export default function HomePage() {
           </div>
 
           <h1 className="max-w-2xl text-4xl font-semibold leading-[1.05] sm:text-5xl lg:text-[3.6rem]">
-            Quanto a indústria pode pagar pela saca, do crush até a nota.
+            Quanto a indústria pode pagar pela saca, do esmagamento até a nota.
           </h1>
           <p className="mt-5 max-w-xl text-lg text-muted-foreground">
             Parte do preço do farelo e do óleo, desconta frete, custos e prazo, e aplica Funrural, ICMS e IBS/CBS
