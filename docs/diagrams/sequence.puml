@@ -1,0 +1,17 @@
+
+@startuml sequence
+actor Faturista
+participant "Interface (UI)" as UI
+participant "SoyPricingEngine" as Service
+participant "Firestore" as DB
+
+Faturista -> UI: Insere dados da carga
+UI -> Service: simular(dados)
+Service --> UI: Retorna ResultadoSimulacao
+UI -> Faturista: Exibe resultados na tela
+
+Faturista -> UI: Clique em "Salvar"
+UI -> DB: setDocument (soyCalculations)
+DB --> UI: Sucesso
+UI -> Faturista: Notificação de sucesso
+@enduml

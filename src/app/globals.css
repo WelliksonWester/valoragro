@@ -1,0 +1,74 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Paleta "lavoura": verde de campo, vagem de soja madura, papel de romaneio. */
+    --background: 75 20% 96%;
+    --foreground: 147 16% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 147 16% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 147 16% 11%;
+    --primary: 155 33% 17%;
+    --primary-foreground: 75 20% 96%;
+    --secondary: 135 19% 92%;
+    --secondary-foreground: 155 33% 17%;
+    --muted: 120 12% 93%;
+    --muted-foreground: 146 8% 39%;
+    --accent: 42 63% 89%;
+    --accent-foreground: 40 70% 25%;
+    --vagem: 40 62% 45%;
+    --destructive: 9 59% 45%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 120 9% 87%;
+    --input: 120 9% 82%;
+    --ring: 40 62% 45%;
+    --radius: 0.375rem;
+    --sidebar-background: 155 33% 17%;
+    --sidebar-foreground: 120 12% 85%;
+    --sidebar-primary: 40 62% 55%;
+    --sidebar-primary-foreground: 155 33% 12%;
+    --sidebar-accent: 155 28% 23%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 155 25% 24%;
+    --sidebar-ring: 40 62% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+    font-feature-settings: 'ss01';
+  }
+  h1, h2, h3 {
+    @apply font-display tracking-tight;
+  }
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+  :focus-visible {
+    @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer base {
+  input[type='number'] {
+    -moz-appearance: textfield;
+  }
+  input[type='number']::-webkit-inner-spin-button,
+  input[type='number']::-webkit-outer-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+  }
+}

@@ -1,0 +1,22 @@
+@startuml sequence-calculation
+actor Faturista
+participant "Calculator (React)" as UI
+participant "SoyPricingEngine" as Engine
+participant "RegraImposto[]" as Regras
+participant "Firestore" as DB
+
+Faturista -> UI: Preenche ou altera um campo
+UI -> Engine: simular(dados)
+Engine -> Engine: preço base, custos, margem
+loop para cada regra
+  Engine -> Regras: calcular(contexto)
+  Regras --> Engine: LinhaImposto
+end
+Engine --> UI: ResultadoSimulacao (degraus, impostos, CFOP/CST)
+UI -> Faturista: Escada de preço atualizada
+
+Faturista -> UI: Salvar no histórico
+UI -> DB: setDoc(soyCalculations/{id}) e aguarda
+DB --> UI: ok
+UI -> Faturista: "Simulação salva"
+@enduml

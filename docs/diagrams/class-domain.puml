@@ -1,0 +1,31 @@
+@startuml class-domain
+title Domínio de precificação (src/lib/domain)
+
+class SoyPricingEngine {
+  - params: ParametrosIndustria
+  - regras: RegraImposto[]
+  + precoBase(dados): number
+  + custoIcmsOleo(dados): number
+  + custoFinanceiro(base, dias): number
+  + simular(dados): ResultadoSimulacao
+}
+
+interface RegraImposto {
+  + calcular(ctx: ContextoFiscal): LinhaImposto
+}
+
+class FunruralRule
+class IcmsInterestadualRule
+class IbsCbsRule
+
+class "FUNRURAL_VIGENCIAS" as FV <<tabela>>
+class "IBS_CBS_VIGENCIAS" as IV <<tabela>>
+
+RegraImposto <|.. FunruralRule
+RegraImposto <|.. IcmsInterestadualRule
+RegraImposto <|.. IbsCbsRule
+SoyPricingEngine o--> "*" RegraImposto : Strategy
+FunruralRule ..> FV : vigenciaEm(data)
+IbsCbsRule ..> IV : vigenciaEm(data)
+SoyPricingEngine ..> "codigosFiscais()" : CFOP / CST
+@enduml

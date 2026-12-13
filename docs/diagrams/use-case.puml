@@ -1,0 +1,23 @@
+
+@startuml use-case
+left to right direction
+actor "Faturista" as user
+
+package "ValorAgro System" {
+  usecase "Realizar Cadastro/Login" as UC1
+  usecase "Configurar Parâmetros de Mercado" as UC2
+  usecase "Simular Preço da Soja" as UC3
+  usecase "Testar sem conta (demonstração)" as UC7
+  usecase "Salvar Cálculo no Histórico" as UC4
+  usecase "Gerar Modelo de Nota Fiscal (PDF)" as UC5
+  usecase "Gerar IN de Faturamento (PDF)" as UC6
+}
+
+user --> UC1
+user --> UC2
+user --> UC3
+user --> UC4
+user --> UC5
+user --> UC6
+user --> UC7
+@enduml
