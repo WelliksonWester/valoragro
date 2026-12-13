@@ -157,14 +157,14 @@ describe('simulação completa', () => {
     expect(funrural.aliquota).toBe(1.63);
     expect(funrural.valorSaca).toBe(round2(r.precoNotaSaca * 0.0163));
   });
-  it('dá o mesmo resultado que a versão 1 para uma operação de 2026', () => {
-    // Fórmula original do soy-service.ts (v1), com Funrural 1,63% e ICMS 0.
+  it('confere com a conta feita à mão para uma compra de 2026', () => {
+    // Mesma conta passo a passo, com Funrural de 1,63% e sem ICMS.
     const tonSaca = (v: number) => (v / 1000) * 60;
     const base = 2367.7;
     const bruto1 =
       tonSaca(base) - tonSaca(90) - tonSaca(250) - tonSaca(133.64) - tonSaca(round2(base * 0.02499)) - tonSaca(10);
-    const liquidoV1 = bruto1 - bruto1 * 0.0163;
-    expect(r.precoLiquidoSaca).toBeCloseTo(liquidoV1, 1);
+    const liquidoManual = bruto1 - bruto1 * 0.0163;
+    expect(r.precoLiquidoSaca).toBeCloseTo(liquidoManual, 1);
   });
   it('no FOB não desconta frete', () => {
     const fob = engine.simular({ ...operacao, tipoFrete: 'FOB' });

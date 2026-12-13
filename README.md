@@ -2,7 +2,9 @@
 
 [![CI](https://github.com/WelliksonWester/valoragro/actions/workflows/ci.yml/badge.svg)](https://github.com/WelliksonWester/valoragro/actions/workflows/ci.yml)
 
-Calculadora de preço da soja para indústrias esmagadoras. Parte do valor do farelo e do óleo (a paridade de esmagamento), desconta frete, custos e prazo, e aplica Funrural, ICMS e IBS/CBS vigentes na data da venda. O resultado é quanto a indústria pode pagar por saca e quanto sobra para o vendedor.
+Calcula quanto oferecer ao produtor pela saca de soja. Parte do valor do farelo e do óleo (a paridade de esmagamento), desconta frete, custos e prazo, e aplica Funrural, ICMS e IBS/CBS vigentes na data da compra.
+
+Feito para quem compra grãos: trader, comercial de indústria esmagadora ou cerealista.
 
 **Teste sem cadastro: [valoragro.viwell.com.br/demo](https://valoragro.viwell.com.br/demo)**
 
@@ -10,11 +12,11 @@ Calculadora de preço da soja para indústrias esmagadoras. Parte do valor do fa
 
 ## O que ele faz
 
-- **Preço por saca em tempo real.** A escada de preço mostra cada desconto, do valor do esmagamento até o oferta ao produtor, e recalcula enquanto você digita.
-- **Impostos pela data da operação.** As alíquotas ficam em tabelas com data de vigência. Simular uma venda de 2025, de 2026 ou de 2027 usa a regra certa de cada época.
+- **Oferta por saca em tempo real.** A escada de preço mostra cada desconto, do valor do esmagamento até a oferta ao produtor, e recalcula enquanto você digita.
+- **Impostos pela data da operação.** As alíquotas ficam em tabelas com data de vigência. Simular uma compra de 2025, de 2026 ou de 2027 usa a regra certa de cada época.
 - **Reforma tributária.** Calcula o destaque de IBS/CBS de 2026, com a redução de 60% para produto in natura, e trata o produtor não contribuinte (receita abaixo de R$ 3,6 milhões).
 - **CFOP e CST automáticos.** Venda interna sai com ICMS diferido (CST 51); para outra UF sai tributada (CST 00) a 7% ou 12%.
-- **Modelo de nota e instrução de faturamento** em PDF, para enviar ao vendedor.
+- **Modelo de nota e instrução de faturamento** em PDF, para enviar ao produtor.
 - **Histórico e configurações por usuário** no Firebase, e um **modo demonstração** (`/demo`) que funciona sem conta.
 
 ## Regras fiscais
@@ -69,20 +71,3 @@ npm run build    # build de produção
 ```
 
 Para testar sem criar conta, abra `http://localhost:9002/demo`. Para usar outro projeto do Firebase, defina as variáveis `NEXT_PUBLIC_FIREBASE_*` (veja `src/firebase/config.ts`).
-
-## Histórico
-
-Este repositório é a versão 2 do [soy-pricing-engine](https://github.com/WelliksonWester/soy-pricing-engine), meu projeto da faculdade. Na reescrita:
-
-- o cálculo saiu dos componentes e ganhou testes;
-- as alíquotas passaram a ter data de vigência, com Funrural de produtor PJ e as mudanças de 2026 e 2027;
-- entrou o IBS/CBS da reforma tributária;
-- o CST foi corrigido (diferido na venda interna, tributado na interestadual) e a regra de 7% passou a incluir o Espírito Santo como destino;
-- o peso da carga ficou configurável e igual no resultado e na nota (antes eram 30 t num lugar e 40 t no outro);
-- salvar agora espera a gravação terminar antes de confirmar;
-- as dependências foram atualizadas e o `npm audit` não aponta vulnerabilidades;
-- a interface foi redesenhada e ganhou o modo demonstração.
-
-| Antes | Depois |
-| --- | --- |
-| ![v1](docs/screenshots/v1-calculadora.png) | ![v2](docs/screenshots/calculadora.png) |

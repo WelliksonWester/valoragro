@@ -89,7 +89,7 @@ export const exemploCalculatorValues = (): CalculatorFormValues => ({
   outrosCustos: 10,
 });
 
-/** Simulação salva. A v1 (sem campo versao) tinha outro formato de resultado. */
+/** Simulação salva. Registros sem o campo versao usam o formato de resultado antigo. */
 export interface SavedCalculation {
   id: string;
   versao?: 2;
