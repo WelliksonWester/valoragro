@@ -32,6 +32,8 @@ export interface LinhaImposto {
   /** false quando o valor só aparece na nota e não reduz o preço pago. */
   deduzDoPreco: boolean;
   observacao?: string;
+  /** Motivo curto quando o imposto não incide, para listas resumidas. */
+  motivoNaoIncide?: string;
 }
 
 /**
@@ -47,7 +49,7 @@ export class FunruralRule implements RegraImposto {
     const base = { id: 'funrural', nome: 'Funrural', deduzDoPreco: true } as const;
 
     if (ctx.tipoVendedor === 'Comerciante') {
-      return { ...base, aliquota: 0, valorSaca: 0, observacao: 'Não incide na revenda por comerciante.' };
+      return { ...base, aliquota: 0, valorSaca: 0, observacao: 'Não incide na revenda por comerciante.', motivoNaoIncide: 'revenda por comerciante' };
     }
 
     const vigencia = vigenciaEm(FUNRURAL_VIGENCIAS, ctx.dataOperacao);
@@ -66,6 +68,7 @@ export class FunruralRule implements RegraImposto {
     } else {
       aliquota = 0;
       observacao = 'Opção pela folha: PJ recolhe tudo sobre a folha de pagamento.';
+      return { ...base, aliquota, valorSaca: 0, observacao, motivoNaoIncide: 'PJ com opção pela folha' };
     }
 
     return { ...base, aliquota, valorSaca: round2(percent(ctx.baseSaca, aliquota)), observacao };
@@ -84,7 +87,7 @@ export class IcmsInterestadualRule implements RegraImposto {
   calcular(ctx: ContextoFiscal): LinhaImposto {
     const base = { id: 'icms', nome: 'ICMS', deduzDoPreco: true } as const;
     if (ctx.tipoOperacao === 'Intraestadual') {
-      return { ...base, aliquota: 0, valorSaca: 0, observacao: 'Operação interna com ICMS diferido.' };
+      return { ...base, aliquota: 0, valorSaca: 0, observacao: 'Operação interna com ICMS diferido.', motivoNaoIncide: 'diferido na operação interna' };
     }
     const aliquota = IcmsInterestadualRule.aliquota(ctx.estadoOrigem, ctx.estadoDestino);
     return { ...base, aliquota, valorSaca: round2(percent(ctx.baseSaca, aliquota)) };
@@ -97,7 +100,7 @@ export class IbsCbsRule implements RegraImposto {
     const base = { id: 'ibs-cbs', nome: 'IBS + CBS', deduzDoPreco: !vigencia.apenasInformativo } as const;
 
     if (vigencia.cbs + vigencia.ibs === 0) {
-      return { ...base, aliquota: 0, valorSaca: 0, observacao: 'Ainda não vigente nesta data.' };
+      return { ...base, aliquota: 0, valorSaca: 0, observacao: 'Ainda não vigente nesta data.', motivoNaoIncide: 'ainda não vigente nesta data' };
     }
 
     const vendedorProdutor = ctx.tipoVendedor !== 'Comerciante';
@@ -107,6 +110,7 @@ export class IbsCbsRule implements RegraImposto {
         aliquota: 0,
         valorSaca: 0,
         observacao: 'Produtor não contribuinte: nota sem destaque, comprador apura crédito presumido.',
+        motivoNaoIncide: 'produtor não contribuinte, você apura crédito presumido',
       };
     }
 

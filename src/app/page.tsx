@@ -118,24 +118,31 @@ export default function HomePage() {
             <span className="font-display text-xl font-semibold">ValorAgro</span>
           </div>
 
-          <h1 className="max-w-2xl text-4xl font-semibold leading-[1.05] sm:text-5xl lg:text-[3.6rem]">
+          <h1 className="max-w-3xl text-4xl font-semibold leading-[1.05] sm:text-5xl lg:text-[3.3rem]">
             Quanto a indústria pode pagar pela saca, do esmagamento até a nota.
           </h1>
           <p className="mt-5 max-w-xl text-lg text-muted-foreground">
             Parte do preço do farelo e do óleo, desconta frete, custos e prazo, e aplica Funrural, ICMS e IBS/CBS
-            vigentes na data da venda.
+            vigentes na data da compra.
           </p>
+          <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3">
+            <Button asChild size="lg" className="h-12 px-6 text-base">
+              <Link href="/demo">Testar agora, sem cadastro</Link>
+            </Button>
+            <span className="text-sm text-muted-foreground">Abre com um exemplo já preenchido.</span>
+          </div>
 
           <div className="mt-10 max-w-xl rounded-lg border bg-card p-5">
             <PriceLadder resultado={exemplo} compact />
             <p className="mt-4 text-xs text-muted-foreground">
-              Exemplo com farelo a R$ 1.800/t, óleo a R$ 6.200/t, frete CIF e pagamento em 30 dias, venda de produtor
+              Exemplo com farelo a R$ 1.800/t, óleo a R$ 6.200/t, frete CIF e pagamento em 30 dias, compra de produtor
               pessoa física dentro de MT.
             </p>
           </div>
         </section>
 
         <section className="rounded-lg border bg-card p-6 shadow-[0_1px_0_hsl(var(--border)),0_12px_32px_-16px_hsl(var(--primary)/0.25)]">
+          <h2 className="mb-4 text-lg font-semibold">Acessar sua conta</h2>
           <Tabs defaultValue="entrar">
             <TabsList className="mb-6 grid w-full grid-cols-2">
               <TabsTrigger value="entrar">Entrar</TabsTrigger>
@@ -149,12 +156,9 @@ export default function HomePage() {
             </TabsContent>
           </Tabs>
 
-          <div className="mt-6 border-t pt-5 text-center">
-            <p className="mb-3 text-sm text-muted-foreground">Quer só conhecer?</p>
-            <Button asChild variant="outline" className="w-full">
-              <Link href="/demo">Testar sem criar conta</Link>
-            </Button>
-          </div>
+          <p className="mt-5 border-t pt-4 text-center text-xs text-muted-foreground">
+            Com conta, você salva o histórico e os parâmetros da sua indústria.
+          </p>
         </section>
       </div>
     </main>

@@ -51,10 +51,10 @@ export function PriceLadder({ resultado, className, compact = false }: PriceLadd
               <span className="tabular">{formatCurrency(d.valorSaca)}</span>
             </div>
             <span className="relative mt-1.5 block h-2 rounded-sm bg-muted">
-              <span className="absolute inset-y-0 left-0 rounded-l-sm bg-primary/15" style={{ width: pct(d.inicio) }} />
+              <span className="absolute inset-y-0 left-0 rounded-l-sm bg-primary/30" style={{ width: pct(d.inicio) }} />
               <span
-                className="absolute inset-y-0 rounded-sm bg-destructive/70"
-                style={{ left: pct(d.inicio), width: pct(d.largura) }}
+                className="absolute inset-y-0 rounded-sm bg-destructive"
+                style={{ left: pct(d.inicio), width: `max(4px, ${pct(d.largura)})` }}
               />
             </span>
           </li>

@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useForm, useWatch } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { FileText, ReceiptText, RotateCcw, Save } from 'lucide-react';
@@ -33,6 +33,17 @@ export function Calculator({ settings, initialValues, onSave }: CalculatorProps)
   const { toast } = useToast();
   const [saving, setSaving] = useState(false);
   const [dialog, setDialog] = useState<'nota' | 'faturamento' | null>(null);
+  const resultadoRef = useRef<HTMLElement>(null);
+  const [resultadoVisivel, setResultadoVisivel] = useState(true);
+
+  // No celular, a barra fixa com a oferta só aparece quando o painel de resultado sai da tela.
+  useEffect(() => {
+    const el = resultadoRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') return;
+    const obs = new IntersectionObserver(([e]) => setResultadoVisivel(e.isIntersecting), { threshold: 0.15 });
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, []);
 
   const form = useForm<CalculatorFormValues>({
     resolver: zodResolver(calculatorSchema),
@@ -70,11 +81,11 @@ export function Calculator({ settings, initialValues, onSave }: CalculatorProps)
   return (
     <Form {...form}>
       <form onSubmit={handleSave} className="grid grid-cols-1 gap-8 pb-16 xl:pb-0 xl:grid-cols-[minmax(0,1fr)_26rem]">
-        <div className="rounded-lg border bg-card p-5 sm:p-6">
+        <div className="order-2 self-start rounded-lg border bg-card p-5 sm:p-6 xl:order-none">
           <PriceForm form={form} />
         </div>
 
-        <aside id="resultado" className="scroll-mt-4 xl:sticky xl:top-6 xl:self-start">
+        <aside ref={resultadoRef} id="resultado" className="order-1 scroll-mt-4 xl:order-none xl:sticky xl:top-6 xl:self-start">
           <div className="rounded-lg border bg-card p-5 sm:p-6">
             {temValores && resultado ? (
               <ResultPanel resultado={resultado} />
@@ -82,7 +93,9 @@ export function Calculator({ settings, initialValues, onSave }: CalculatorProps)
               <div className="py-10 text-center">
                 <h2 className="text-lg font-semibold">Quanto oferecer por saca</h2>
                 <p className="mx-auto mt-2 max-w-xs text-sm text-muted-foreground">
-                  Preencha os preços do farelo e do óleo para ver a composição do preço.
+                  {values.precoFarelo && !resultado
+                    ? 'Confira a data em Dados fiscais: ela precisa estar no formato dd/mm/aaaa.'
+                    : 'Preencha os preços do farelo e do óleo para ver quanto dá para oferecer.'}
                 </p>
               </div>
             )}
@@ -120,7 +133,7 @@ export function Calculator({ settings, initialValues, onSave }: CalculatorProps)
         </aside>
       </form>
 
-      {temValores && resultado && (
+      {temValores && resultado && !resultadoVisivel && (
         <a
           href="#resultado"
           className="fixed inset-x-3 bottom-3 z-20 flex items-center justify-between rounded-md bg-primary px-4 py-3 text-primary-foreground shadow-lg xl:hidden"

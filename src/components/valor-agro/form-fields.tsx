@@ -1,5 +1,7 @@
 'use client';
 
+import { useEffect, useState } from 'react';
+
 import type { Control, FieldPath } from 'react-hook-form';
 import { FormControl, FormDescription, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
@@ -92,6 +94,58 @@ export function SelectField({ control, name, label, options, disabled }: SelectF
         </FormItem>
       )}
     />
+  );
+}
+
+/** Campo de data digitado como dd/mm/aaaa, guardado como AAAA-MM-DD. */
+export function DateField({ control, name, label }: { control: Control<CalculatorFormValues>; name: Name; label: string }) {
+  return (
+    <FormField
+      control={control}
+      name={name}
+      render={({ field }) => <DateInput label={label} value={String(field.value)} onChange={field.onChange} onBlur={field.onBlur} />}
+    />
+  );
+}
+
+const isoParaBR = (iso: string) => (/^\d{4}-\d{2}-\d{2}$/.test(iso) ? iso.split('-').reverse().join('/') : '');
+
+function DateInput({ label, value, onChange, onBlur }: { label: string; value: string; onChange: (v: string) => void; onBlur: () => void }) {
+  const [texto, setTexto] = useState(isoParaBR(value));
+  useEffect(() => {
+    const br = isoParaBR(value);
+    if (br) setTexto(br);
+  }, [value]);
+
+  const mudar = (bruto: string) => {
+    const d = bruto.replace(/\D/g, '').slice(0, 8);
+    const mascarado = [d.slice(0, 2), d.slice(2, 4), d.slice(4, 8)].filter(Boolean).join('/');
+    setTexto(mascarado);
+    if (d.length === 8) {
+      const iso = `${d.slice(4, 8)}-${d.slice(2, 4)}-${d.slice(0, 2)}`;
+      const data = new Date(`${iso}T12:00:00`);
+      if (!Number.isNaN(data.getTime()) && data.toISOString().slice(0, 10) === iso) onChange(iso);
+      else onChange('');
+    } else {
+      onChange('');
+    }
+  };
+
+  return (
+    <FormItem>
+      <FormLabel>{label}</FormLabel>
+      <FormControl>
+        <Input
+          inputMode="numeric"
+          placeholder="dd/mm/aaaa"
+          className="tabular"
+          value={texto}
+          onChange={(e) => mudar(e.target.value)}
+          onBlur={onBlur}
+        />
+      </FormControl>
+      <FormMessage />
+    </FormItem>
   );
 }
 
