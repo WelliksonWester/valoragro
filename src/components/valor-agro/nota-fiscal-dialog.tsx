@@ -1,12 +1,11 @@
 'use client';
 
-import { useRef } from 'react';
 import { Download } from 'lucide-react';
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from '@/components/ui/dialog';
 import { ScrollArea } from '@/components/ui/scroll-area';
 import { Button } from '@/components/ui/button';
-import { SACA_KG, type ResultadoSimulacao } from '@/lib/domain';
-import { exportElementToPdf } from '@/lib/pdf';
+import type { ResultadoSimulacao } from '@/lib/domain';
+import { PENDENCIAS_VENDEDOR, baixarModeloNota, dadosNota } from '@/lib/documents/nota-modelo';
 import type { CalculatorFormValues } from '@/lib/types';
 import { cn, formatCurrency, formatDateBR, formatNumber, formatPercent } from '@/lib/utils';
 
@@ -28,15 +27,8 @@ function Campo({ label, value, className, preencher }: { label: string; value?: 
 
 /** Modelo de preenchimento da nota do vendedor, com os valores da simulação. Não é um DANFE. */
 export function NotaFiscalDialog({ open, onOpenChange, values, resultado }: NotaFiscalDialogProps) {
-  const ref = useRef<HTMLDivElement>(null);
   const { codigos } = resultado;
-  const quantidadeKg = resultado.pesoCargaTon * 1000;
-  const precoKg = resultado.precoNotaSaca / SACA_KG;
-  const valorTotal = resultado.valorNotaCarga;
-  const icms = resultado.impostos.find((i) => i.id === 'icms');
-  const ibsCbs = resultado.impostos.find((i) => i.id === 'ibs-cbs');
-  const funrural = resultado.impostos.find((i) => i.id === 'funrural');
-  const baseIcms = icms && icms.aliquota > 0 ? valorTotal : 0;
+  const d = dadosNota(values, resultado);
   const produtor = values.tipoVendedor !== 'Comerciante';
 
   return (
@@ -50,7 +42,7 @@ export function NotaFiscalDialog({ open, onOpenChange, values, resultado }: Nota
         </DialogHeader>
 
         <ScrollArea className="h-[62vh]">
-          <div ref={ref} className="space-y-3 bg-white p-5 text-neutral-900">
+          <div className="space-y-3 bg-white p-5 text-neutral-900">
             <div className="grid grid-cols-6">
               <Campo label="Natureza da operação" value={codigos.naturezaOperacao} className="col-span-4" />
               <Campo label="CFOP" value={codigos.cfop} />
@@ -97,10 +89,10 @@ export function NotaFiscalDialog({ open, onOpenChange, values, resultado }: Nota
                     <td className="border border-neutral-800 px-2 py-1">1201.90.00</td>
                     <td className="border border-neutral-800 px-2 py-1">{codigos.cst}</td>
                     <td className="border border-neutral-800 px-2 py-1">KG</td>
-                    <td className="border border-neutral-800 px-2 py-1">{formatNumber(quantidadeKg, 0)}</td>
-                    <td className="border border-neutral-800 px-2 py-1">{formatNumber(precoKg, 4)}</td>
-                    <td className="border border-neutral-800 px-2 py-1">{formatNumber(valorTotal)}</td>
-                    <td className="border border-neutral-800 px-2 py-1">{formatPercent(icms?.aliquota ?? 0)}</td>
+                    <td className="border border-neutral-800 px-2 py-1">{formatNumber(d.quantidadeKg, 0)}</td>
+                    <td className="border border-neutral-800 px-2 py-1">{formatNumber(d.precoKg, 4)}</td>
+                    <td className="border border-neutral-800 px-2 py-1">{formatNumber(d.valorTotal)}</td>
+                    <td className="border border-neutral-800 px-2 py-1">{formatPercent(d.icmsAliquota)}</td>
                   </tr>
                 </tbody>
               </table>
@@ -109,14 +101,14 @@ export function NotaFiscalDialog({ open, onOpenChange, values, resultado }: Nota
             <div>
               <p className="mb-1 text-[10px] font-semibold uppercase">Cálculo do imposto</p>
               <div className="grid grid-cols-4 tabular">
-                <Campo label="Base de cálculo ICMS" value={formatCurrency(baseIcms)} />
-                <Campo label="Valor do ICMS" value={formatCurrency((icms?.valorSaca ?? 0) / SACA_KG * quantidadeKg)} />
-                <Campo label="Valor total dos produtos" value={formatCurrency(valorTotal)} />
-                <Campo label="Valor total da nota" value={formatCurrency(valorTotal)} className="font-semibold" />
-                <Campo label="CBS + IBS (alíquota)" value={formatPercent(ibsCbs?.aliquota ?? 0)} />
+                <Campo label="Base de cálculo ICMS" value={formatCurrency(d.baseIcms)} />
+                <Campo label="Valor do ICMS" value={formatCurrency(d.icmsValor)} />
+                <Campo label="Valor total dos produtos" value={formatCurrency(d.valorTotal)} />
+                <Campo label="Valor total da nota" value={formatCurrency(d.valorTotal)} className="font-semibold" />
+                <Campo label="CBS + IBS (alíquota)" value={formatPercent(d.ibsCbsAliquota)} />
                 <Campo
                   label="CBS + IBS (valor)"
-                  value={formatCurrency((ibsCbs?.valorSaca ?? 0) / SACA_KG * quantidadeKg)}
+                  value={formatCurrency(d.ibsCbsValor)}
                   className="col-span-3"
                 />
               </div>
@@ -124,15 +116,10 @@ export function NotaFiscalDialog({ open, onOpenChange, values, resultado }: Nota
 
             <div className="border border-neutral-800 p-2 text-[11px] leading-relaxed">
               <p className="mb-1 text-[9px] font-semibold uppercase text-neutral-600">Dados adicionais</p>
-              {codigos.cst === '51' && <p>ICMS diferido conforme legislação da UF de origem.</p>}
-              {produtor && funrural && funrural.aliquota > 0 && (
-                <p>
-                  Funrural/Senar de {formatPercent(funrural.aliquota)} retido pelo adquirente (
-                  {formatCurrency(funrural.valorSaca / SACA_KG * quantidadeKg)}).
-                </p>
-              )}
-              {ibsCbs?.observacao && <p>{ibsCbs.observacao}</p>}
-              <p className="text-red-700">Informar a CND do emitente, o recolhimento do FETHAB (MT) e se a soja é Intacta.</p>
+              {d.observacoes.map((o) => (
+                <p key={o}>{o}</p>
+              ))}
+              <p className="text-red-700">{PENDENCIAS_VENDEDOR}</p>
             </div>
 
             <p className="text-center text-[10px] font-semibold uppercase text-neutral-600">
@@ -144,7 +131,7 @@ export function NotaFiscalDialog({ open, onOpenChange, values, resultado }: Nota
         <DialogFooter>
           <Button
             variant="outline"
-            onClick={() => ref.current && exportElementToPdf(ref.current, 'modelo-nota-fiscal.pdf', 'l')}
+            onClick={() => baixarModeloNota(values, resultado)}
           >
             <Download className="mr-2 h-4 w-4" />
             Baixar PDF

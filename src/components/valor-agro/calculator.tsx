@@ -144,6 +144,7 @@ export function Calculator({ settings, initialValues, onSave }: CalculatorProps)
             open={dialog === 'faturamento'}
             onOpenChange={(o) => setDialog(o ? 'faturamento' : null)}
             cfop={resultado.codigos.cfop}
+            identificacao={form.getValues('identificacao')}
           />
         </>
       )}
