@@ -28,53 +28,55 @@ export function PriceLadder({ resultado, className, compact = false }: PriceLadd
       return linha;
     });
 
-  const rowGap = compact ? 'py-1' : 'py-1.5';
+  const gap = compact ? 'space-y-1' : 'space-y-1.5';
+  const py = compact ? 'py-1' : 'py-1.5';
 
   return (
     <figure className={cn('w-full', className)} aria-label="Composição do preço por saca">
-      <ol className="space-y-0">
-        <li className={cn('grid grid-cols-[minmax(0,10.5rem)_1fr_auto] items-center gap-3', rowGap)}>
-          <span className="text-sm font-medium">Valor do esmagamento</span>
-          <span className="relative h-3 rounded-sm bg-muted">
+      <ol className={gap}>
+        <li className={py}>
+          <div className="flex items-baseline justify-between gap-3 text-sm font-medium">
+            <span>Valor do esmagamento</span>
+            <span className="tabular">{formatCurrency(resultado.precoBrutoSaca)}</span>
+          </div>
+          <span className="relative mt-1.5 block h-2 rounded-sm bg-muted">
             <span className="absolute inset-y-0 left-0 w-full rounded-sm bg-primary" />
           </span>
-          <span className="tabular text-sm font-medium">{formatCurrency(resultado.precoBrutoSaca)}</span>
         </li>
 
         {degraus.map((d) => (
-          <li key={d.id} className={cn('grid grid-cols-[minmax(0,10.5rem)_1fr_auto] items-center gap-3', rowGap)}>
-            <span className="truncate text-sm text-muted-foreground">{d.nome}</span>
-            <span className="relative h-3 rounded-sm bg-muted">
+          <li key={d.id} className={py}>
+            <div className="flex items-baseline justify-between gap-3 text-sm text-muted-foreground">
+              <span className="truncate">{d.nome}</span>
+              <span className="tabular">{formatCurrency(d.valorSaca)}</span>
+            </div>
+            <span className="relative mt-1.5 block h-2 rounded-sm bg-muted">
+              <span className="absolute inset-y-0 left-0 rounded-l-sm bg-primary/15" style={{ width: pct(d.inicio) }} />
               <span
                 className="absolute inset-y-0 rounded-sm bg-destructive/70"
                 style={{ left: pct(d.inicio), width: pct(d.largura) }}
               />
-              <span className="absolute inset-y-0 left-0 rounded-l-sm bg-primary/15" style={{ width: pct(d.inicio) }} />
             </span>
-            <span className="tabular text-sm text-muted-foreground">{formatCurrency(d.valorSaca)}</span>
           </li>
         ))}
 
-        <li
-          className={cn(
-            'mt-2 grid grid-cols-[minmax(0,10.5rem)_1fr_auto] items-center gap-3 border-t pt-3',
-            compact && 'mt-1 pt-2',
-          )}
-        >
-          <span className="text-sm font-semibold">Oferta ao produtor</span>
-          <span className="relative h-4 rounded-sm bg-muted">
+        <li className={cn('border-t', compact ? 'mt-1 pt-2' : 'mt-2 pt-3')}>
+          <div className="flex items-baseline justify-between gap-3">
+            <span className="text-sm font-semibold">Oferta ao produtor</span>
+            <span
+              className={cn(
+                'tabular font-display font-semibold text-accent-foreground',
+                compact ? 'text-xl' : 'text-3xl',
+              )}
+            >
+              {formatCurrency(resultado.precoLiquidoSaca)}
+            </span>
+          </div>
+          <span className="relative mt-2 block h-3 rounded-sm bg-muted">
             <span
               className="absolute inset-y-0 left-0 rounded-sm bg-vagem"
               style={{ width: pct(resultado.precoLiquidoSaca) }}
             />
-          </span>
-          <span
-            className={cn(
-              'tabular font-display font-semibold text-accent-foreground',
-              compact ? 'text-lg' : 'text-2xl',
-            )}
-          >
-            {formatCurrency(resultado.precoLiquidoSaca)}
           </span>
         </li>
       </ol>
